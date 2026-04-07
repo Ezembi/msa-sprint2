@@ -1,1 +1,7 @@
 /.idea/
+/tasks/task2/booking-history-service/build/
+/tasks/task2/booking-history-service/.gradle/
+/tasks/task2/booking-service/.gradle/
+/tasks/task2/booking-service/build/
+/tasks/task2/booking-history-service/gradle/
+/tasks/task2/booking-service/gradle/

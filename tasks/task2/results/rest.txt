@@ -1,0 +1,2 @@
+curl "http://localhost:8084/api/bookings?userId=test-user-2"
+[{"id":2,"userId":"test-user-2","hotelId":"test-hotel-1","promoCode":"TESTCODE1","discountPercent":20.0,"price":80.0,"createdAt":"2026-04-07T17:13:46.347025Z"}]%
