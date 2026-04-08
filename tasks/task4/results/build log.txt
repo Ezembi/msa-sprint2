@@ -1,0 +1,49 @@
+> docker build -t booking-service:latest ./booking-service
+Sending build context to Docker daemon  4.096kB
+Step 1/6 : FROM golang:1.21-alpine
+ ---> 2bbe4e7e4d4e
+Step 2/6 : RUN apk add --no-cache curl
+ ---> Using cache
+ ---> 587c5b16efb8
+Step 3/6 : WORKDIR /app
+ ---> Using cache
+ ---> 0bfd0e238a66
+Step 4/6 : COPY main.go .
+ ---> Using cache
+ ---> e672e8bd2245
+Step 5/6 : RUN go build -o booking-service main.go
+ ---> Using cache
+ ---> f9d81ca3b700
+Step 6/6 : CMD ["./booking-service"]
+ ---> Using cache
+ ---> 16a68ba9ed62
+Successfully built 16a68ba9ed62
+Successfully tagged booking-service:latest
+
+> minikube start --driver=docker
+😄  minikube v1.38.1 на Darwin 15.3.1 (arm64)
+✨  Используется драйвер docker на основе существующего профиля
+👍  Starting "minikube" primary control-plane node in "minikube" cluster
+🚜  Pulling base image v0.0.50 ...
+🔄  Перезагружается существующий docker container для "minikube" ...
+🐳  Подготавливается Kubernetes v1.35.1 на Docker 29.2.1 ...
+🔎  Компоненты Kubernetes проверяются ...
+    ▪ Используется образ gcr.io/k8s-minikube/storage-provisioner:v5
+🌟  Включенные дополнения: storage-provisioner, default-storageclass
+🏄  Готово! kubectl настроен для использования кластера "minikube" и "default" пространства имён по умолчанию
+
+> minikube image load booking-service:latest
+
+> helm upgrade --install booking-service ./helm/booking-service -f results/values-staging.yaml
+Release "booking-service" has been upgraded. Happy Helming!
+NAME: booking-service
+LAST DEPLOYED: Wed Apr  8 22:45:49 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 3
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+
+> kubectl port-forward svc/booking-service 8080:80
+Forwarding from 127.0.0.1:8080 -> 8080
+Forwarding from [::1]:8080 -> 8080
