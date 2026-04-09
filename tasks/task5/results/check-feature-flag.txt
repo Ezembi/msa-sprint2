@@ -1,0 +1,18 @@
+=== Проверка Feature Flag (X-Feature-Enabled) ===
+
+1. Запросы БЕЗ заголовка:
+   [1] pong from v1
+   [2] pong from v1
+   [3] pong from v1
+   [4] pong from v1
+   [5] pong from v1
+
+2. Запросы С заголовком X-Feature-Enabled: true (всё на v2):
+   [1] pong from v2
+   [2] pong from v2
+   [3] pong from v2
+   [4] pong from v2
+   [5] pong from v2
+
+3. Проверка эндпоинта /feature (доступен только на v2):
+   Feature X is enabled! (version: v2)

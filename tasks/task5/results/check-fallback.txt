@@ -1,0 +1,29 @@
+=== Проверка Fallback маршрута ===
+
+1. Текущие поды:
+NAME                                  READY   STATUS    RESTARTS   AGE
+booking-service-v1-6bf9545466-2mhdd   2/2     Running   0          17s
+booking-service-v2-7c55594b9b-d75ht   2/2     Running   0          23m
+
+2. Тест ДО остановки v1 (должен работать нормально):
+   [1] pong from v1
+   [2] pong from v1
+   [3] pong from v2
+   [4] pong from v2
+   [5] pong from v1
+
+3. Останавливаем v1 (scale=0)...
+deployment.apps/booking-service-v1 scaled
+   Ждём завершения подов v1...
+pod/booking-service-v1-6bf9545466-2mhdd condition met
+
+4. Тест ПОСЛЕ остановки v1 (трафик должен идти на v2):
+   [1] no healthy upstream
+   [2] pong from v2
+   [3] no healthy upstream
+   [4] no healthy upstream
+   [5] pong from v2
+
+5. Восстанавливаем v1...
+deployment.apps/booking-service-v1 scaled
+   v1 восстановлен.

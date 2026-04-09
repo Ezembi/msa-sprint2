@@ -1,0 +1,26 @@
+=== Проверка установки Istio ===
+
+1. Поды Istio в namespace istio-system:
+NAME                                    READY   STATUS    RESTARTS        AGE
+istio-egressgateway-5674cfdbb8-z449l    1/1     Running   2 (4m48s ago)   3h42m
+istio-ingressgateway-7944cfbc78-ftk7s   1/1     Running   2 (4m48s ago)   3h42m
+istiod-5cfdb4dc5c-q92t9                 1/1     Running   2 (4m15s ago)   3h43m
+
+2. Istio-инъекция в default namespace:
+   istio-injection=enabled (OK)
+
+3. Поды booking-service (должны иметь 2/2 — с sidecar Envoy):
+NAME                                  READY   STATUS    RESTARTS   AGE
+booking-service-v1-6bf9545466-dg27d   2/2     Running   0          69s
+booking-service-v2-7c55594b9b-d75ht   2/2     Running   0          63s
+
+4. Istio ресурсы:
+   VirtualServices:
+NAME                              GATEWAYS              HOSTS   AGE
+booking-service-virtual-service   ["booking-gateway"]   ["*"]   35s
+   DestinationRules:
+NAME              HOST              AGE
+booking-service   booking-service   58m
+   EnvoyFilters:
+NAME                  AGE
+feature-flag-filter   58m
