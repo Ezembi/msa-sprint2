@@ -1,0 +1,19 @@
+replicaCount: 1
+version: v1
+createService: true
+
+image:
+  name: booking-service
+  tag: v1
+  pullPolicy: Never
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+env:
+  - name: ENABLE_FEATURE_X
+    value: "false"
+  - name: SERVICE_VERSION
+    value: "v1"

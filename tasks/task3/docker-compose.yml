@@ -8,13 +8,66 @@ services:
     depends_on:
       - booking-subgraph
       - hotel-subgraph
+      - promocode-subgraph
+    networks:
+      - hotelio-net
 
   booking-subgraph:
     build: ./booking-subgraph
     ports:
       - "4001:4001"
+    networks:
+      - hotelio-net
+
+  hotelio-monolith:
+    build:
+      context: ../../hotelio-monolith
+      dockerfile: Dockerfile
+    container_name: hotelio-monolith
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://monolith-db:5432/hotelio
+      SPRING_DATASOURCE_USERNAME: hotelio
+      SPRING_DATASOURCE_PASSWORD: hotelio
+    networks:
+      - hotelio-net
+
+  monolith-db:
+    image: postgres:15
+    container_name: hotelio-db
+    environment:
+      POSTGRES_USER: hotelio
+      POSTGRES_PASSWORD: hotelio
+      POSTGRES_DB: hotelio
+    ports:
+      - "5432:5432"
+    volumes:
+      - monolith-db-data:/var/lib/postgresql/data
+    networks:
+      - hotelio-net
 
   hotel-subgraph:
     build: ./hotel-subgraph
     ports:
       - "4002:4002"
+    environment:
+      - MONOLITH_URL=http://hotelio-monolith:8080
+    depends_on:
+      - hotelio-monolith
+    networks:
+      - hotelio-net
+
+  promocode-subgraph:
+    build: ./promocode-subgraph
+    ports:
+      - "4003:4003"
+    networks:
+      - hotelio-net
+
+networks:
+  hotelio-net:
+    external: true
+
+volumes:
+  monolith-db-data:

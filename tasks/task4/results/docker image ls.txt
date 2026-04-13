@@ -1,0 +1,13 @@
+REPOSITORY                                TAG                IMAGE ID       CREATED          SIZE
+booking-service                           latest             16a68ba9ed62   19 minutes ago   296MB
+task3-hotel-subgraph                      latest             ff5e7586ee42   2 hours ago      1.15GB
+task3-promocode-subgraph                  latest             d4817cf5abc2   2 hours ago      1.15GB
+task3-hotelio-monolith                    latest             70808f630691   2 hours ago      353MB
+task3-apollo-gateway                      latest             24a36e789a9c   2 hours ago      1.18GB
+task3-booking-subgraph                    latest             97586011193d   2 hours ago      1.15GB
+postgres                                  15                 d8476ce799a3   3 weeks ago      467MB
+kicbase/stable                            v0.0.50            f3db27eba481   6 weeks ago      1.35GB
+pycharm_helpers                           IU-252.23892.409   01530bb15f29   6 months ago     89.9MB
+golang                                    1.21-alpine        2bbe4e7e4d4e   20 months ago    222MB
+docker/desktop-vpnkit-controller          v2.0               2edf9c994f19   4 years ago      19.2MB
+docker/desktop-storage-provisioner        v2.0               c027a58fa0bb   4 years ago      39.8MB

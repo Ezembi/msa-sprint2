@@ -1,0 +1,73 @@
+task3 % docker compose logs
+task3-hotel-subgraph-1  | Enabling inline tracing for this subgraph. To disable, use ApolloServerPluginInlineTraceDisabled.
+task3-hotel-subgraph-1  | ✅ Hotel subgraph ready at http://localhost:4002/
+task3-hotel-subgraph-1  | Get hotels by ids: [test-hotel-1, test-hotel-2]
+task3-hotel-subgraph-1  | Get hotels by ids: [test-hotel-1, test-hotel-2]
+task3-apollo-gateway-1  | The `serviceList` option is deprecated and will be removed in a future version of `@apollo/gateway`. Please migrate to its replacement `IntrospectAndCompose`. More information on `IntrospectAndCompose` can be found in the documentation.
+task3-apollo-gateway-1  | 🚀 Gateway ready at http://localhost:4000/
+hotelio-monolith        |
+hotelio-monolith        |   .   ____          _            __ _ _
+hotelio-monolith        |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+hotelio-monolith        | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+hotelio-monolith        |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+hotelio-monolith        |   '  |____| .__|_| |_|_| |_\__, | / / / /
+hotelio-monolith        |  =========|_|==============|___/=/_/_/_/
+hotelio-monolith        |  :: Spring Boot ::                (v3.2.5)
+hotelio-monolith        |
+hotelio-monolith        | 2026-04-08T14:07:59.471Z  INFO 1 --- [           main] c.hotelio.monolith.MonolithApplication   : Starting MonolithApplication v1.0.0 using Java 17.0.18 with PID 1 (/app/app.jar started by root in /app)
+hotelio-monolith        | 2026-04-08T14:07:59.478Z  INFO 1 --- [           main] c.hotelio.monolith.MonolithApplication   : No active profile set, falling back to 1 default profile: "default"
+hotelio-monolith        | 2026-04-08T14:07:59.952Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+hotelio-monolith        | 2026-04-08T14:08:00.008Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 51 ms. Found 5 JPA repository interfaces.
+hotelio-monolith        | 2026-04-08T14:08:00.302Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+hotelio-monolith        | 2026-04-08T14:08:00.309Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+hotelio-monolith        | 2026-04-08T14:08:00.309Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+hotelio-monolith        | 2026-04-08T14:08:00.332Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+hotelio-monolith        | 2026-04-08T14:08:00.334Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 755 ms
+hotelio-monolith        | 2026-04-08T14:08:00.419Z  INFO 1 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+hotelio-monolith        | 2026-04-08T14:08:00.451Z  INFO 1 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+hotelio-monolith        | 2026-04-08T14:08:00.474Z  INFO 1 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+hotelio-monolith        | 2026-04-08T14:08:00.628Z  INFO 1 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+hotelio-monolith        | 2026-04-08T14:08:00.648Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+hotelio-monolith        | 2026-04-08T14:08:00.755Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@532dacf5
+hotelio-monolith        | 2026-04-08T14:08:00.756Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+hotelio-monolith        | 2026-04-08T14:08:01.263Z  INFO 1 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+hotelio-monolith        | Hibernate: drop table if exists app_user cascade
+hotelio-monolith        | Hibernate: drop table if exists booking cascade
+hotelio-monolith        | Hibernate: drop table if exists hotel cascade
+hotelio-monolith        | Hibernate: drop table if exists promo_code cascade
+hotelio-monolith        | Hibernate: drop table if exists review cascade
+hotelio-monolith        | Hibernate: create table app_user (active boolean not null, blacklisted boolean not null, city varchar(255), email varchar(255), id varchar(255) not null, name varchar(255), status varchar(255), primary key (id))
+hotelio-monolith        | Hibernate: create table booking (discount_percent float(53), price float(53) not null, created_at timestamp(6) with time zone, id bigserial not null, hotel_id varchar(255), promo_code varchar(255), user_id varchar(255), primary key (id))
+hotelio-monolith        | Hibernate: create table hotel (fully_booked boolean not null, operational boolean not null, rating float(53) not null, description varchar(1000), city varchar(255), id varchar(255) not null, primary key (id))
+hotelio-monolith        | Hibernate: create table promo_code (discount float(53) not null, expired boolean not null, valid_until date, vip_only boolean not null, code varchar(255) not null, description varchar(255), primary key (code))
+hotelio-monolith        | Hibernate: create table review (created_at date, rating integer not null, text varchar(2000), hotel_id varchar(255), id varchar(255) not null, user_id varchar(255), primary key (id))
+hotelio-monolith        | 2026-04-08T14:08:01.297Z  INFO 1 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+hotelio-monolith            | 2026-04-08T14:08:01.505Z  WARN 1 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+hotelio-monolith            | 2026-04-08T14:08:01.727Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+hotelio-monolith            | 2026-04-08T14:08:01.734Z  INFO 1 --- [           main] c.hotelio.monolith.MonolithApplication   : Started MonolithApplication in 2.702 seconds (process running for 3.24)
+hotelio-monolith            | 2026-04-08T14:08:01.737Z  INFO 1 --- [           main] c.hotelio.monolith.MonolithApplication   : ➡️  BookingService beans:
+hotelio-monolith            | 2026-04-08T14:08:01.737Z  INFO 1 --- [           main] c.hotelio.monolith.MonolithApplication   :     - bookingService: class com.hotelio.monolith.service.BookingService
+hotelio-monolith            | 2026-04-08T14:11:34.174Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+hotelio-monolith            | 2026-04-08T14:11:34.175Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+hotelio-monolith            | 2026-04-08T14:11:34.177Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+hotelio-monolith            | Hibernate: select h1_0.id,h1_0.city,h1_0.description,h1_0.fully_booked,h1_0.operational,h1_0.rating from hotel h1_0 where h1_0.id=?
+hotelio-monolith            | Hibernate: select h1_0.id,h1_0.city,h1_0.description,h1_0.fully_booked,h1_0.operational,h1_0.rating from hotel h1_0 where h1_0.id=?
+hotelio-monolith            | Hibernate: select h1_0.id,h1_0.city,h1_0.description,h1_0.fully_booked,h1_0.operational,h1_0.rating from hotel h1_0 where h1_0.id=?
+hotelio-monolith            | Hibernate: select h1_0.id,h1_0.city,h1_0.description,h1_0.fully_booked,h1_0.operational,h1_0.rating from hotel h1_0 where h1_0.id=?
+task3-booking-subgraph-1    | Enabling inline tracing for this subgraph. To disable, use ApolloServerPluginInlineTraceDisabled.
+task3-booking-subgraph-1    | ✅ Booking subgraph ready at http://localhost:4001/
+task3-promocode-subgraph-1  | Enabling inline tracing for this subgraph. To disable, use ApolloServerPluginInlineTraceDisabled.
+task3-promocode-subgraph-1  | ✅ Promocode subgraph ready at http://localhost:4003/
+hotelio-db                  |
+hotelio-db                  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+hotelio-db                  |
+hotelio-db                  | 2026-04-08 14:07:58.571 UTC [1] LOG:  starting PostgreSQL 15.17 (Debian 15.17-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+hotelio-db                  | 2026-04-08 14:07:58.571 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+hotelio-db                  | 2026-04-08 14:07:58.571 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+hotelio-db                  | 2026-04-08 14:07:58.573 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+hotelio-db                  | 2026-04-08 14:07:58.578 UTC [30] LOG:  database system was shut down at 2026-04-08 14:06:50 UTC
+hotelio-db                  | 2026-04-08 14:07:58.584 UTC [1] LOG:  database system is ready to accept connections
+hotelio-db                  | 2026-04-08 14:08:52.146 UTC [52] FATAL:  role "root" does not exist
+hotelio-db                  | 2026-04-08 14:10:41.693 UTC [56] FATAL:  role "root" does not exist
+hotelio-db                  | 2026-04-08 14:12:58.661 UTC [28] LOG:  checkpoint starting: time
+hotelio-db                  | 2026-04-08 14:13:04.314 UTC [28] LOG:  checkpoint complete: wrote 58 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.621 s, sync=0.018 s, total=5.654 s; sync files=55, longest=0.007 s, average=0.001 s; distance=328 kB, estimate=328 kB

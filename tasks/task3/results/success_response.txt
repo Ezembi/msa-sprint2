@@ -1,0 +1,46 @@
+{
+  "data": {
+    "bookingsByUser": [
+      {
+        "id": "1",
+        "userId": "test-user-1",
+        "hotelId": "test-hotel-1",
+        "promoCode": "TESTCODE1",
+        "discountPercent": 10,
+        "discountInfo": {
+          "isValid": true,
+          "discount": 10,
+          "description": "10% off"
+        },
+        "hotel": {
+          "id": "test-hotel-1",
+          "city": "Moscow",
+          "rating": 4.5,
+          "description": "Test hotel 1 in Moscow",
+          "operational": true,
+          "fullyBooked": false
+        }
+      },
+      {
+        "id": "2",
+        "userId": "test-user-1",
+        "hotelId": "test-hotel-2",
+        "promoCode": "TESTCODE2",
+        "discountPercent": 20,
+        "discountInfo": {
+          "isValid": true,
+          "discount": 20,
+          "description": "20% off"
+        },
+        "hotel": {
+          "id": "test-hotel-2",
+          "city": "Saint Petersburg",
+          "rating": 4.8,
+          "description": "Test hotel 2 in Saint Petersburg",
+          "operational": true,
+          "fullyBooked": false
+        }
+      }
+    ]
+  }
+}

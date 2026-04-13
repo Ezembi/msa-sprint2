@@ -1,0 +1,7 @@
+CONTAINER ID   IMAGE                      COMMAND                  CREATED          STATUS          PORTS                    NAMES
+218f035ed861   task3-apollo-gateway       "docker-entrypoint.s…"   16 minutes ago   Up 16 minutes   0.0.0.0:4000->4000/tcp   task3-apollo-gateway-1
+c2c9cc259120   task3-hotel-subgraph       "docker-entrypoint.s…"   16 minutes ago   Up 16 minutes   0.0.0.0:4002->4002/tcp   task3-hotel-subgraph-1
+98063131a2f7   task3-booking-subgraph     "docker-entrypoint.s…"   16 minutes ago   Up 16 minutes   0.0.0.0:4001->4001/tcp   task3-booking-subgraph-1
+516f93d1a0ed   task3-hotelio-monolith     "java -jar app.jar"      16 minutes ago   Up 16 minutes   0.0.0.0:8080->8080/tcp   hotelio-monolith
+73c18d74b771   postgres:15                "docker-entrypoint.s…"   16 minutes ago   Up 16 minutes   0.0.0.0:5432->5432/tcp   hotelio-db
+155ad01e36a3   task3-promocode-subgraph   "docker-entrypoint.s…"   16 minutes ago   Up 16 minutes   0.0.0.0:4003->4003/tcp   task3-promocode-subgraph-1

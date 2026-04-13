@@ -1,0 +1,34 @@
+@startuml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Hotelio — целевое состояние после выноса ReviewService в отдельный микросервис
+
+Person(user, "User", "Взаимодействует с системой через фронтенд")
+
+System_Boundary(hotelio, "Hotelio System") {
+
+  Container(apiGateway, "API Gateway", "Spring Cloud Gateway", "Маршрутизирует входящие запросы к нужному бэкенд-сервису")
+
+  Container_Boundary(monolithBoundary, "Hotelio Monolith") {
+    Container(monolith, "Monolith Application", "Spring Boot", "Обрабатывает отели, пользователей, бронирования, промокоды")
+    ContainerDb(monolithDb, "Monolith DB", "PostgreSQL", "Таблицы: app_user, hotel, booking, promo_code")
+  }
+
+  Container_Boundary(reviewBoundary, "Review Microservice") {
+    Container(reviewService, "review-service", "Spring Boot", "Управляет отзывами об отелях и вычисляет их фактор доверия")
+    ContainerDb(reviewDb, "Review DB", "PostgreSQL", "Таблица: review")
+  }
+
+}
+
+Rel(user, apiGateway, "HTTP-запросы", "HTTPS/REST")
+
+Rel(apiGateway, monolith, "Маршрутизирует все запросы кроме reviews", "HTTP/REST")
+Rel(apiGateway, reviewService, "Маршрутизирует /api/reviews/**", "HTTP/REST")
+
+Rel(monolith, monolithDb, "Reads / Writes", "JDBC/JPA")
+Rel(reviewService, reviewDb, "Reads / Writes", "JDBC/JPA")
+
+Rel(monolith, reviewService, "GET /api/reviews/hotel/{id}/trusted", "HTTP/REST")
+
+@enduml

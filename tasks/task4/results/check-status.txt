@@ -1,0 +1,18 @@
+▶️ Checking booking-service deployment...
+NAME                               READY   STATUS    RESTARTS        AGE
+booking-service-797cd7dc65-4m4zg   1/1     Running   1 (8m28s ago)   14m
+
+▶️ Checking service...
+NAME              TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE
+booking-service   ClusterIP   10.105.32.0   <none>        80/TCP    14m
+
+▶️ Helm release:
+booking-service default         3               2026-04-08 22:45:49.021385 +0700 +07    deployed        booking-service-0.1.0   1.0
+
+▶️ Port-forward to test service locally:
+  kubectl port-forward svc/booking-service 8080:80
+  Then in another terminal:
+    curl http://localhost:8080/ping
+
+▶️ Quick curl (if port-forward already running):
+pong✅ Reachable

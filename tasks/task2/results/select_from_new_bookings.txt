@@ -1,0 +1,6 @@
+booking_db=# select * from booking;
+ discount_percent | price |          created_at           | id |   hotel_id   | promo_code |   user_id
+------------------+-------+-------------------------------+----+--------------+------------+-------------
+                0 |   100 | 2026-04-07 17:13:45.857828+00 |  1 | test-hotel-1 |            | test-user-3
+               20 |    80 | 2026-04-07 17:13:46.347025+00 |  2 | test-hotel-1 | TESTCODE1  | test-user-2
+(2 rows)

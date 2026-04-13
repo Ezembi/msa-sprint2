@@ -1,0 +1,14 @@
+% grpcurl -plaintext -proto tasks/task2/booking.proto -d '{"user_id": "test-user-2"}' localhost:9090 booking.BookingService/ListBookings
+{
+  "bookings": [
+    {
+      "id": "2",
+      "userId": "test-user-2",
+      "hotelId": "test-hotel-1",
+      "promoCode": "TESTCODE1",
+      "discountPercent": 20,
+      "price": 80,
+      "createdAt": "2026-04-07T17:13:46.347025Z"
+    }
+  ]
+}
